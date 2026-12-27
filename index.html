@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090b14">
+  <title>Infinite Gacha — бесконечное колесо</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="themes.js"></script>
+  <script defer src="shop.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Infinite Gacha"><span class="brand-mark">∞</span><span>INFINITE <b>GACHA</b><small>THE ENDLESS DISCOVERY</small></span></a>
+    <div class="wallet"><span class="coin">◈</span><strong id="coins">1</strong><small>МОНЕТ</small></div>
+    <button class="icon-btn" id="soundToggle" title="Звук" aria-label="Переключить звук">♫</button>
+  </header>
+
+  <main class="layout">
+    <section class="game-column">
+      <div class="section-head">
+        <div><p class="eyebrow">ВАША ВСЕЛЕННАЯ</p><h1 id="wheelTitle">Первое колесо</h1><p class="muted" id="wheelMeta">Глубина 1 · Стартовая точка</p></div>
+        <div class="depth-pill">УРОВЕНЬ <b id="depth">1</b><span>/ ∞</span></div>
+      </div>
+      <div class="wheel-stage" id="wheelStage">
+        <div class="wheel-halo"></div>
+        <div class="wheel-pointer"></div>
+        <div class="wheel" id="wheel" role="img" aria-label="Колесо из восьми закрытых секторов">
+          <div class="wheel-face" id="wheelFace"></div>
+          <div class="wheel-hub"><span>∞</span><small>GACHA</small></div>
+        </div>
+        <div class="spin-flare" id="spinFlare"></div>
+      </div>
+      <div class="rarity-legend" aria-label="Обозначения редкости"><span class="legend-common">Обычная</span><span class="legend-rare">Редкая</span><span class="legend-epic">Эпическая</span><span class="legend-legendary">Легендарная</span></div>
+      <div class="spin-controls">
+        <button class="primary-btn" id="spinBtn"><span>КРУТИТЬ</span><b id="spinCost">◈ 1</b></button>
+        <p class="hint" id="spinHint">Каждый запуск открывает одну новую тему.</p>
+      </div>
+      <div class="result-card hidden" id="resultCard" aria-live="polite">
+        <div class="result-top"><span class="eyebrow">НОВОЕ ОТКРЫТИЕ</span><span class="rarity-badge" id="resultRarity">ОБЫЧНАЯ</span></div>
+        <h2 id="resultName"></h2><p id="resultDescription"></p>
+        <div class="result-stats"><span>Шанс выпадения <b id="resultChance">—</b></span><span>Продажа <b id="resultSell">—</b> ◈</span></div>
+        <div class="result-actions"><button class="primary-btn small" id="resultExplore">Крутить это колесо</button><button class="ghost-btn small" id="resultSellBtn">Продать</button></div>
+      </div>
+      <section class="inventory panel">
+        <div class="panel-head"><div><p class="eyebrow">КОЛЛЕКЦИЯ</p><h2>Открытые колёса</h2></div><span class="count" id="wheelCount">1</span></div>
+        <div id="inventoryList" class="inventory-list"></div>
+      </section>
+    </section>
+
+    <aside class="side-column">
+      <section class="panel branch-panel">
+        <p class="eyebrow">КАРТА ПУТИ</p><h2>Текущая ветка</h2><div id="branchPath" class="branch-path"></div>
+        <p class="microcopy">Каждая открытая тема может стать отдельным колесом. После пятого уровня ветка бесконечно генерирует новые грани.</p>
+      </section>
+      <section class="panel shop-panel">
+        <div class="panel-head"><div><p class="eyebrow">УЛУЧШЕНИЯ</p><h2>Магазин</h2></div><span class="shop-symbol">✦</span></div>
+        <nav class="tabs" id="shopTabs" aria-label="Категории магазина">
+          <button class="tab active" data-tab="skills">Навыки</button><button class="tab" data-tab="skins">Скины</button><button class="tab" data-tab="effects">Эффекты</button><button class="tab" data-tab="sounds">Звуки</button><button class="tab" data-tab="packs">Паки</button><button class="tab" data-tab="pity">Гарант</button>
+        </nav>
+        <div id="shopItems" class="shop-items"></div>
+      </section>
+      <section class="panel utility-panel">
+        <p class="eyebrow">УПРАВЛЕНИЕ</p>
+        <div class="utility-actions"><button class="ghost-btn" id="exportBtn">Экспорт сохранения</button><button class="ghost-btn" id="importBtn">Импорт JSON</button></div>
+        <textarea id="saveText" class="save-text hidden" placeholder="Вставьте JSON сохранения сюда"></textarea>
+        <div class="utility-actions hidden" id="importActions"><button class="primary-btn small" id="confirmImport">Загрузить</button><button class="ghost-btn small" id="cancelImport">Отмена</button></div>
+        <div class="admin-tools"><p class="eyebrow">АДМИН · ТЕСТИРОВАНИЕ</p><div class="admin-row"><input id="adminCoins" type="number" min="1" max="100000000" value="1000" aria-label="Количество монет для начисления"><button class="mini-btn" id="adminAddCoins">+ Начислить монеты</button></div><p class="microcopy">Локальная тестовая панель без авторизации — доступна любому, кто открыл этот файл.</p></div>
+        <button class="reset-btn" id="resetBtn">Сбросить прогресс <small>для разработчика / проверки</small></button>
+      </section>
+    </aside>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop hidden" id="confirmModal">
+    <div class="modal"><span class="modal-icon">⚠</span><h2>Сбросить прогресс?</h2><p>Все открытые темы, монеты и покупки будут удалены. Это действие нельзя отменить.</p><div class="modal-actions"><button class="ghost-btn" id="cancelReset">Отмена</button><button class="danger-btn" id="confirmReset">Сбросить</button></div></div>
+  </div>
+  <footer>INFINITE GACHA <span>·</span> v1.2 <span>·</span> Локальная игра, прогресс хранится на этом устройстве</footer>
+</body>
+</html>

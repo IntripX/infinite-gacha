@@ -1,0 +1,54 @@
+{
+  "name": "infinite-gacha-desktop",
+  "version": "1.2.0",
+  "description": "Infinite Gacha — автономное настольное приложение",
+  "main": "main.cjs",
+  "author": "Infinite Gacha",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win nsis portable",
+    "build:linux": "electron-builder --linux AppImage",
+    "build:mac": "electron-builder --mac dmg"
+  },
+  "devDependencies": {
+    "electron": "^34.3.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.infinitegacha.desktop",
+    "productName": "Infinite Gacha",
+    "directories": {
+      "output": "dist"
+    },
+    "extraMetadata": {
+      "main": "main.cjs"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ]
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ]
+    },
+    "extraResources": [
+      {
+        "from": "game",
+        "to": "game"
+      }
+    ]
+  }
+}
